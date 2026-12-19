@@ -18,7 +18,7 @@ Para desenvolvimento local, basta iniciar todos os serviços com:
 docker compose up -d --build
 ```
 
-O container da aplicação aguarda o PostgreSQL e o Redis ficarem saudáveis, executa as migrações e inicia o servidor Laravel. A aplicação fica disponível em http://localhost:8000 e o painel em http://localhost:8000/admin. PostgreSQL e Redis ficam acessíveis apenas na rede interna do Compose.
+O container da aplicação aguarda o PostgreSQL e o Redis ficarem saudáveis, executa as migrações e inicia o servidor Laravel. A aplicação fica disponível em http://localhost:8001 e o painel em http://localhost:8001/admin. PostgreSQL e Redis ficam acessíveis apenas na rede interna do Compose.
 
 Os dados do PostgreSQL e do Redis ficam em volumes nomeados e sobrevivem à recriação dos containers. Para parar sem apagar os dados, use `docker compose down`. `docker compose down -v` remove os volumes e apaga os dados.
 
