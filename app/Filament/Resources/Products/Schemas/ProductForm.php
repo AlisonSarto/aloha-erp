@@ -14,21 +14,25 @@ class ProductForm
         return $schema
             ->components([
                 TextInput::make('name')
+                    ->label(__('products.fields.name'))
                     ->required()
                     ->maxLength(255),
                 TextInput::make('code')
+                    ->label(__('products.fields.code'))
                     ->required()
                     ->maxLength(255)
                     ->unique(ignoreRecord: true),
                 Textarea::make('description')
+                    ->label(__('products.fields.description'))
                     ->columnSpanFull(),
                 TextInput::make('price')
+                    ->label(__('products.fields.price'))
                     ->required()
                     ->numeric()
                     ->minValue(0)
                     ->step('0.01'),
                 Toggle::make('is_active')
-                    ->label('Active')
+                    ->label(__('products.fields.active'))
                     ->default(true)
                     ->required(),
             ]);
