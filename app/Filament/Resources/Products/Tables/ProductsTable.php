@@ -17,18 +17,23 @@ class ProductsTable
         return $table
             ->columns([
                 TextColumn::make('name')
+                    ->label(__('products.fields.name'))
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('code')
+                    ->label(__('products.fields.code'))
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('price')
+                    ->label(__('products.fields.price'))
                     ->money('BRL')
                     ->sortable(),
                 IconColumn::make('is_active')
-                    ->label('Active')
+                    ->label(__('products.fields.active'))
                     ->boolean(),
             ])
+            ->emptyStateHeading(__('products.empty.heading'))
+            ->emptyStateDescription(__('products.empty.description'))
             ->filters([
                 //
             ])

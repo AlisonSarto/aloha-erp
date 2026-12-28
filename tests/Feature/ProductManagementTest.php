@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Filament\Resources\Products\Pages\CreateProduct;
 use App\Filament\Resources\Products\Pages\EditProduct;
 use App\Filament\Resources\Products\Pages\ListProducts;
+use App\Filament\Resources\Products\ProductResource;
 use App\Models\Product;
 use App\Models\User;
 use Filament\Facades\Filament;
@@ -24,6 +25,20 @@ class ProductManagementTest extends TestCase
 
         Filament::setCurrentPanel('admin');
         $this->actingAs(User::factory()->create());
+    }
+
+    public function test_product_list_uses_portuguese_by_default_and_preserves_an_explicit_locale(): void
+    {
+        $this->assertSame('pt_BR', app()->getLocale());
+        $this->assertSame('Produtos', ProductResource::getNavigationLabel());
+
+        Livewire::test(ListProducts::class)
+            ->assertSee('Nenhum produto cadastrado');
+
+        app()->setLocale('en');
+
+        $this->assertSame('Products', ProductResource::getNavigationLabel());
+        $this->assertSame('No products yet', __('products.empty.heading'));
     }
 
     public function test_valid_product_is_persisted_from_the_create_page(): void

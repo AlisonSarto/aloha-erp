@@ -13,10 +13,26 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Illuminate\Contracts\Support\Htmlable;
 
 class ProductResource extends Resource
 {
     protected static ?string $model = Product::class;
+
+    public static function getModelLabel(): string
+    {
+        return __('products.singular');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('products.plural');
+    }
+
+    public static function getNavigationLabel(): string|Htmlable
+    {
+        return __('products.navigation');
+    }
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
